@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serenvayne Retro Slide Show</title>
+    <style>
+        /* 復古放映室氛圍 */
+        body { 
+            margin: 0; 
+            background-color: #0a0a0a; 
+            color: #d4af37; 
+            font-family: 'Courier New', Courier, monospace; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* 頂部標題 */
+        header { padding: 40px; text-align: center; }
+        h1 { letter-spacing: 10px; font-weight: 100; color: #555; }
+
+        /* 幻燈片主容器 */
+        .projector-container {
+            position: relative;
+            width: 80vw;
+            max-width: 900px;
+            height: 60vh;
+            background: #111;
+            border: 20px solid #1a1a1a;
+            box-shadow: inset 0 0 100px rgba(0,0,0,1), 0 0 50px rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* 幻燈片膠卷效果 */
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            /* 加入舊膠卷的顆粒感過濾器 */
+            filter: contrast(1.1) sepia(0.2) brightness(0.9);
+        }
+
+        /* 膠卷灰塵與閃爍動畫 */
+        .slide::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com');
+            opacity: 0.1;
+            pointer-events: none;
+            animation: flicker 0.15s infinite;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.1; } 50% { opacity: 0.15; } 100% { opacity: 0.1; }
+        }
+
+        .active { opacity: 1; }
+
+        /* 導航按鈕 (模擬放映機開關) */
+        .controls { margin-top: 30px; display: flex; gap: 20px; }
+        .btn {
+            padding: 10px 25px;
+            background: #222;
+            border: 1px solid #444;
+            color: #888;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .btn:hover { background: #d4af37; color: #000; }
+
+        /* 底部說明文字 */
+        .caption { margin-top: 20px; font-style: italic; color: #666; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SERENVAYNE SLIDE PROJECTOR</h1>
+    </header>
+
+    <div class="projector-container">
+        <!-- 畫作 1 -->
+        <div class="slide active" style="background-image: url('https://images.unsplash.com');"></div>
+        <!-- 畫作 2 -->
+        <div class="slide" style="background-image: url('https://images.unsplash.com');"></div>
+        <!-- 畫作 3 -->
+        <div class="slide" style="background-image: url('https://images.unsplash.com');"></div>
+    </div>
+
+    <div class="controls">
+        <button class="btn" onclick="changeSlide(-1)">Prev</button>
+        <button class="btn" onclick="changeSlide(1)">Next</button>
+    </div>
+
+    <div class="caption" id="caption-text">Slide No. 1 - Digital Collection 2026</div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const caption = document.getElementById('caption-text');
+
+        function changeSlide(direction) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + direction + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            caption.innerText = `Slide No. ${currentSlide + 1} - Digital Collection 2026`;
+        }
+    </script>
+
+</body>
+</html>
